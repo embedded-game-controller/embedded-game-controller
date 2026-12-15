@@ -8,10 +8,17 @@ if(CMAKE_SYSTEM_NAME MATCHES "Starlet")
     )
     list(APPEND EXTRA_LIBS gcc)
 elseif(CMAKE_SYSTEM_NAME MATCHES "NintendoWii")
-    set(PLATFORM_SOURCES
-        backends/wii.c
-        hid_drivers/gamecube.c
-    )
+    if(WITH_RVL_SDK)
+        set(PLATFORM_SOURCES
+            backends/rvl_sdk.c
+        )
+        set(EXTRA_LIBS rvl_sdk)
+    else()
+        set(PLATFORM_SOURCES
+            backends/wii.c
+            hid_drivers/gamecube.c
+        )
+    endif()
 elseif(CMAKE_SYSTEM_NAME MATCHES "NintendoGameCube")
     set(PLATFORM_SOURCES
         backends/gamecube.c
