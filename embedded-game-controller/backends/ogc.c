@@ -56,6 +56,17 @@ struct usb_hid_v5_transfer {
 static_assert(sizeof(struct usb_hid_v5_transfer) == 64);
 
 typedef struct {
+    u32 dev_id;
+    u32 unknown[8];
+    egc_usb_devdesc_t dev_desc ATTRIBUTE_ALIGN(4);
+    egc_usb_confdesc_t conf_desc ATTRIBUTE_ALIGN(4);
+    egc_usb_interfacedesc_t iface_desc ATTRIBUTE_ALIGN(4);
+    egc_usb_endpointdesc_t endpoint_in ATTRIBUTE_ALIGN(4);
+    egc_usb_endpointdesc_t endpoint_out ATTRIBUTE_ALIGN(4);
+} usb_hid_v5_device_info;
+static_assert(sizeof(usb_hid_v5_device_info) == 0x60);
+
+typedef struct {
     void *priv;
     /* Used to communicate with Wii's USB module */
     int host_fd;
@@ -188,7 +199,7 @@ static inline bool is_usb_device_connected(u32 dev_id)
 static int usb_hid_v5_get_descriptors(int host_fd, u32 dev_id, egc_usb_devdesc_t *udd)
 {
     u32 inbuf[8] ATTRIBUTE_ALIGN(32);
-    u8 outbuf[96] ATTRIBUTE_ALIGN(32);
+    usb_hid_v5_device_info info ATTRIBUTE_ALIGN(32);
 
     /* Setup buffer */
     memset(inbuf, 0, sizeof(inbuf));
@@ -196,10 +207,9 @@ static int usb_hid_v5_get_descriptors(int host_fd, u32 dev_id, egc_usb_devdesc_t
     inbuf[2] = 0;
 
     /* Get device parameters */
-    int rc =
-        os_ioctl(host_fd, USBV5_IOCTL_GETDEVPARAMS, inbuf, sizeof(inbuf), outbuf, sizeof(outbuf));
+    int rc = os_ioctl(host_fd, USBV5_IOCTL_GETDEVPARAMS, inbuf, sizeof(inbuf), &info, sizeof(info));
     if (udd)
-        memcpy(udd, outbuf, sizeof(*udd));
+        *udd = info.dev_desc;
     return rc;
 }
 
