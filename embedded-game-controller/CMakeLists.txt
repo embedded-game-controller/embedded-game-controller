@@ -8,10 +8,17 @@ if(CMAKE_SYSTEM_NAME MATCHES "Starlet")
     )
     list(APPEND EXTRA_LIBS gcc)
 elseif(CMAKE_SYSTEM_NAME MATCHES "NintendoWii")
-    set(PLATFORM_SOURCES
-        backends/wii.c
-        hid_drivers/gamecube.c
-    )
+    if(WITH_RVL_SDK)
+        set(PLATFORM_SOURCES
+            backends/rvl_sdk.c
+        )
+        set(EXTRA_LIBS rvl_sdk)
+    else()
+        set(PLATFORM_SOURCES
+            backends/wii.c
+            hid_drivers/gamecube.c
+        )
+    endif()
 elseif(CMAKE_SYSTEM_NAME MATCHES "NintendoGameCube")
     set(PLATFORM_SOURCES
         backends/gamecube.c
@@ -59,9 +66,14 @@ target_link_libraries(embedded-game-controller-objects PRIVATE
 )
 
 if(WITH_BLUETOOTH)
-    pkg_check_modules(BTEMBEDDED REQUIRED IMPORTED_TARGET bt-embedded)
-    set(PC_REQUIRES "${PC_REQUIRES} bt-embedded")
-    target_link_libraries(embedded-game-controller-objects PUBLIC PkgConfig::BTEMBEDDED)
+    if(TARGET bt-embedded)
+        # EGC is being built inside a project which also embeds bt-embedded.
+        target_link_libraries(embedded-game-controller-objects PUBLIC bt-embedded)
+    else()
+        pkg_check_modules(BTEMBEDDED REQUIRED IMPORTED_TARGET bt-embedded)
+        set(PC_REQUIRES "${PC_REQUIRES} bt-embedded")
+        target_link_libraries(embedded-game-controller-objects PUBLIC PkgConfig::BTEMBEDDED)
+    endif()
     target_compile_definitions(embedded-game-controller-objects PRIVATE WITH_BLUETOOTH=1)
 endif()
 

@@ -106,9 +106,6 @@ typedef struct egc_usb_interfacedesc_t {
     u8 bInterfaceSubClass;
     u8 bInterfaceProtocol;
     u8 iInterface;
-    u8 *extra;
-    u8 extra_size;
-    struct egc_usb_endpointdesc_t *endpoints;
 } ATTRIBUTE_PACKED egc_usb_interfacedesc_t;
 
 typedef struct egc_usb_confdesc_t {
@@ -120,8 +117,7 @@ typedef struct egc_usb_confdesc_t {
     u8 iConfiguration;
     u8 bmAttributes;
     u8 bMaxPower;
-    struct egc_usb_interfacedesc_t *interfaces;
-} ATTRIBUTE_PACKED egc_usb_configurationdesc_t;
+} ATTRIBUTE_PACKED egc_usb_confdesc_t;
 
 typedef struct egc_usb_devdesc_t {
     u8 bLength;
