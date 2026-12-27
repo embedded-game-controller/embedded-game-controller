@@ -59,11 +59,16 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_compile_options(
     ${ARCH}
-    -fomit-frame-pointer
-    -ffunction-sections
-    -Wall
     ${EXTRA_CFLAGS}
+    -Wall
 )
+
+if((NOT NINTENDO_GAMECUBE) AND (NOT NINTENDO_WII))
+    add_compile_options(
+        -fomit-frame-pointer
+        -ffunction-sections
+    )
+endif()
 
 if(BUILD_TESTS AND ENABLE_COVERAGE)
     include(CodeCoverage)
