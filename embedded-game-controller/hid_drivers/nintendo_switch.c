@@ -818,7 +818,7 @@ static int ns_get_string_descriptor(egc_input_device_t *device, u8 index)
 static int ns_init_step(egc_input_device_t *device)
 {
     struct ns_private_data_t *priv = PRIV(device);
-    int rc;
+    int rc = 0;
 
     EGC_DEBUG("state %d", priv->init_state);
 
