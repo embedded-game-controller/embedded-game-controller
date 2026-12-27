@@ -230,6 +230,7 @@ int main(int argc, char **argv)
     terminal_init();
 
     printf("Initializing...\n");
+    egc_register_all_drivers();
     int rc = egc_initialize(on_device_added, on_device_removed, NULL);
     printf("egc_initialize returned %d\n", rc);
     int led = 0;

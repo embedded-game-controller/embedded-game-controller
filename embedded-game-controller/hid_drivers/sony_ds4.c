@@ -402,7 +402,7 @@ static void ds4_driver_ops_intr_event(egc_input_device_t *device, const void *da
     }
 }
 
-const egc_device_driver_t ds4_usb_device_driver = {
+egc_device_driver_t egc_driver_sony_ds4 = {
     .probe = ds4_driver_ops_probe,
     .init = ds4_driver_ops_init,
     .disconnect = ds4_driver_ops_disconnect,

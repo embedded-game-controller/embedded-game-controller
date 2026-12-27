@@ -135,7 +135,7 @@ int _egc_gc_process_events(egc_event_cb event_handler)
                 input_device->desc = &s_device_description;
                 input_device->suspended = false;
                 /* Hardcode our driver on the device */
-                get_priv(input_device)->driver = &gc_device_driver;
+                get_priv(input_device)->driver = &egc_driver_gamecube;
                 event_handler(input_device, EGC_EVENT_DEVICE_ADDED, GC_VID_NINTENDO,
                               GC_PID_GAMECUBE_CONTROLLER);
             } else {
@@ -198,7 +198,7 @@ static int gc_driver_ops_set_rumble(egc_input_device_t *device, u16 low_frequenc
     return 0;
 }
 
-const egc_device_driver_t gc_device_driver = {
+egc_device_driver_t egc_driver_gamecube = {
     .set_rumble = gc_driver_ops_set_rumble,
 };
 

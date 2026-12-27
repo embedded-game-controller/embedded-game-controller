@@ -997,7 +997,7 @@ static int ns_driver_ops_set_rumble(egc_input_device_t *device, u16 low_frequenc
     return 0;
 }
 
-const egc_device_driver_t ns_usb_device_driver = {
+egc_device_driver_t egc_driver_nintendo_switch = {
     .probe = ns_driver_ops_probe,
     .init = ns_driver_ops_init,
     .set_leds = ns_driver_ops_set_leds,

@@ -64,7 +64,7 @@ static bool dr_driver_ops_timer(egc_input_device_t *device)
     return false;
 }
 
-const egc_device_driver_t dr_usb_device_driver = {
+egc_device_driver_t egc_driver_generic_usb = {
     .probe = dr_driver_ops_probe,
     .init = dr_driver_ops_init,
     .timer = dr_driver_ops_timer,

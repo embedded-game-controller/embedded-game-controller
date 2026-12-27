@@ -11,21 +11,21 @@
 #include "usb_backend.h"
 #include "utils.h"
 
-static const egc_device_driver_t *usb_device_drivers[] = {
-#ifdef WITH_DRIVER_DS3
-    &ds3_usb_device_driver,
-#endif
-#ifdef WITH_DRIVER_DS4
-    &ds4_usb_device_driver,
-#endif
+static egc_device_driver_t *s_all_drivers[] = {
 #ifdef WITH_DRIVER_GENERIC
-    &dr_usb_device_driver,
+    &egc_driver_generic_usb,
 #endif
 #ifdef WITH_DRIVER_NINTENDO_SWITCH
-    &ns_usb_device_driver,
+    &egc_driver_nintendo_switch,
+#endif
+#ifdef WITH_DRIVER_DS3
+    &egc_driver_sony_ds3,
+#endif
+#ifdef WITH_DRIVER_DS4
+    &egc_driver_sony_ds4,
 #endif
 #ifdef WITH_DRIVER_WIIMOTE
-    &wm_device_driver,
+    &egc_driver_wiimote,
 #endif
 };
 
@@ -45,6 +45,8 @@ static egc_input_device_cb s_device_input_cb = NULL;
 
 static egc_input_cb_data_t *s_input_cb_data = NULL;
 
+static egc_device_driver_t *s_drivers = NULL;
+
 void *_egc_callbacks_userdata = NULL;
 
 static void read_interrupts(egc_input_device_t *device);
@@ -52,9 +54,9 @@ static void read_interrupts(egc_input_device_t *device);
 static inline const egc_device_driver_t *
 get_usb_device_driver_for(const egc_device_description_t *desc)
 {
-    for (int i = 0; i < ARRAY_SIZE(usb_device_drivers); i++) {
-        if (usb_device_drivers[i]->probe(desc))
-            return usb_device_drivers[i];
+    for (egc_device_driver_t *driver = s_drivers; driver != NULL; driver = driver->next) {
+        if (driver->probe(desc))
+            return driver;
     }
 
     return NULL;
@@ -104,6 +106,26 @@ static int set_suspended(egc_input_device_t *device, bool suspended)
     if (rc == 0)
         device->suspended = suspended;
     return rc;
+}
+
+void egc_register_driver(egc_device_driver_t *driver)
+{
+    assert(driver != NULL);
+
+    if (driver->next) {
+        /* This can happen if the client accidentally registers the same driver
+         * twice */
+        return;
+    }
+    driver->next = s_drivers;
+    s_drivers = driver;
+}
+
+void egc_register_all_drivers()
+{
+    for (int i = 0; i < ARRAY_SIZE(s_all_drivers); i++) {
+        egc_register_driver(s_all_drivers[i]);
+    }
 }
 
 /* API exposed to USB device drivers */
