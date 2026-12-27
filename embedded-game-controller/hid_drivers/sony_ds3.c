@@ -461,7 +461,7 @@ static void ds3_driver_ops_intr_event(egc_input_device_t *device, const void *da
     }
 }
 
-const egc_device_driver_t ds3_usb_device_driver = {
+egc_device_driver_t egc_driver_sony_ds3 = {
     .probe = ds3_driver_ops_probe,
     .init = ds3_driver_ops_init,
     .set_leds = ds3_driver_ops_set_leds,

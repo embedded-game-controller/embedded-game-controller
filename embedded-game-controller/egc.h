@@ -404,6 +404,20 @@ int egc_handle_events(void);
 /* Fetch events and invoke callbacks. Wait up to \a timeout_us microseconds for new events. */
 int egc_wait_events(u32 timeout_us);
 
+/* API for selecting supported drivers; by default, no drivers are enabled! */
+
+extern egc_device_driver_t egc_driver_gamecube;
+extern egc_device_driver_t egc_driver_generic_usb;
+extern egc_device_driver_t egc_driver_nintendo_switch;
+extern egc_device_driver_t egc_driver_sony_ds3;
+extern egc_device_driver_t egc_driver_sony_ds4;
+extern egc_device_driver_t egc_driver_wiimote;
+
+void egc_register_driver(egc_device_driver_t *driver);
+void egc_register_all_drivers(void);
+
+/* Bluetooth API */
+
 int egc_bt_start_scan();
 int egc_bt_stop_scan();
 

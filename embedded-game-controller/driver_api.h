@@ -14,6 +14,8 @@ struct egc_audio_driver_t {
 };
 
 struct egc_device_driver_t {
+    egc_device_driver_t *next;
+
     bool (*probe)(const egc_device_description_t *desc);
     int (*init)(egc_input_device_t *device);
     int (*disconnect)(egc_input_device_t *device);
@@ -226,11 +228,5 @@ static inline void egc_device_driver_set_battery_level(egc_input_device_t *devic
 extern bool _egc_enable_accelerometer_default;
 extern bool _egc_enable_gyroscope_default;
 extern bool _egc_enable_touch_point_default;
-
-extern const egc_device_driver_t ds3_usb_device_driver;
-extern const egc_device_driver_t ds4_usb_device_driver;
-extern const egc_device_driver_t dr_usb_device_driver;
-extern const egc_device_driver_t ns_usb_device_driver;
-extern const egc_device_driver_t wm_device_driver;
 
 #endif

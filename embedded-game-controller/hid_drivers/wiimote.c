@@ -2136,7 +2136,7 @@ static int wm_driver_ops_open_audio(egc_input_device_t *device, egc_audio_device
     return wm_request_speaker(device, true);
 }
 
-const egc_device_driver_t wm_device_driver = {
+egc_device_driver_t egc_driver_wiimote = {
     .probe = wm_driver_ops_probe,
     .init = wm_driver_ops_init,
     .set_leds = wm_driver_ops_set_leds,
