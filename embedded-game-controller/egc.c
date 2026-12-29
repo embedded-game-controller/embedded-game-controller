@@ -12,6 +12,9 @@
 #include "utils.h"
 
 static egc_device_driver_t *s_all_drivers[] = {
+#ifdef WITH_DRIVER_GAMECUBE
+    &egc_driver_gamecube,
+#endif
 #ifdef WITH_DRIVER_GENERIC
     &egc_driver_generic_usb,
 #endif
