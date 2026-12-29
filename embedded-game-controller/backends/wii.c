@@ -94,6 +94,22 @@ static int update_device_list(void);
 #define MSG_UPDATE_DEVICES_LIST ((uptr)update_device_list)
 #define MSG_FROM_TRANSFER(t)    ((uptr)t)
 
+#ifdef WITH_DRIVER_GAMECUBE
+/* Even if the GameCube driver is enabled in the build, we don't want to
+ * process its events unless the client has explicitly requested the GameCube
+ * PAD driver. So, create stub weak functions, to be used when the driver has
+ * not been registered. */
+__attribute__((weak)) int _egc_gc_init(egc_event_cb event_handler)
+{
+    return 0;
+}
+
+__attribute__((weak)) int _egc_gc_process_events(egc_event_cb event_handler)
+{
+    return 0;
+}
+#endif /* WITH_DRIVER_GAMECUBE */
+
 static inline wii_device_t *wii_device_from_input_device(egc_input_device_t *input_device)
 {
     return (wii_device_t *)input_device;
