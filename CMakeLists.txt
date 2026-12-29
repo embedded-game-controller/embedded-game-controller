@@ -20,6 +20,12 @@ project(
 
 include(CMakeDependentOption)
 
+if(NINTENDO_GAMECUBE OR NINTENDO_WII)
+    set(WITH_DRIVER_GAMECUBE_DEFAULT ON)
+else()
+    set(WITH_DRIVER_GAMECUBE_DEFAULT OFF)
+endif()
+
 option(WITH_BLUETOOTH "Support bluetooth controllers" ON)
 option(WITH_DEBUG "Print debug messages" OFF)
 option(BUILD_EXAMPLE "Build example program" OFF)
@@ -28,7 +34,7 @@ option(ENABLE_COVERAGE "Enable code coverage rules" OFF)
 
 option(WITH_DRIVER_DS3 "Enable DualShock 3 driver" ON)
 option(WITH_DRIVER_DS4 "Enable DualShock 4 driver" ON)
-option(WITH_DRIVER_GAMECUBE "Enable GameCube driver" ON)
+option(WITH_DRIVER_GAMECUBE "Enable GameCube driver" ${WITH_DRIVER_GAMECUBE_DEFAULT})
 option(WITH_DRIVER_NINTENDO_SWITCH "Enable Nintendo Switch driver" ON)
 option(WITH_DRIVER_GENERIC "Enable generic driver" ON)
 option(WITH_GENERIC_MAPPINGS "Enable hardcoded generic mappings" ON)
