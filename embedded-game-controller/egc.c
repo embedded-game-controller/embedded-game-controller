@@ -112,10 +112,12 @@ void egc_register_driver(egc_device_driver_t *driver)
 {
     assert(driver != NULL);
 
-    if (driver->next) {
-        /* This can happen if the client accidentally registers the same driver
-         * twice */
-        return;
+    for (egc_device_driver_t *d = s_drivers; d != NULL; d = d->next) {
+        if (d == driver) {
+            /* This can happen if the client accidentally registers the same
+             * driver twice */
+            return;
+        }
     }
     driver->next = s_drivers;
     s_drivers = driver;
