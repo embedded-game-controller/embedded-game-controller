@@ -30,6 +30,7 @@ endif()
 
 add_library(embedded-game-controller-objects OBJECT
     ${PLATFORM_SOURCES}
+    all_drivers.c
     bluetooth.c
     egc.c
     egc_audio.c
